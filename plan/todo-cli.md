@@ -3,6 +3,8 @@
 - `main.go`: 진입점. 환경변수(`TODO_FILE`)와 인자를 읽어 `run`을 호출하고 종료 코드로 끝낸다.
 - `todo.go`: 저장소 로직(`load`, `save`, `add`)과 명령 처리(`run`)
 - `todo_test.go`: spec 완료 기준 1~10을 확인하는 테스트
+- `.gitignore`: 빌드 산출물 `sstack-test`를 무시한다.
+- `AGENTS.md`: 빌드 명령을 `go build -o /dev/null ./...`로 바꿔 바이너리가 생기지 않게 한다.
 
 ## 작업 순서
 - [x] 1. 모듈과 저장소 로직: `go.mod`를 만들고 `todo.go`에 `Item{ID int, Title string}`, `load(path)`(파일 없음 → 빈 목록, 깨진 JSON → 에러), `save(path, items)`, `add(items, title)`(최대 id + 1)를 구현한다. 확인: `go test ./... -run 'TestLoad|TestAdd'` (기준 1, 2, 4, 5, 8 중 저장소 부분)
@@ -27,3 +29,4 @@
 - 구현이 달라지면 이 plan의 `## 바뀌는 파일`과 `## 결정·메모`를 같은 커밋에서 고친다.
 - `go.mod`의 go 버전은 1.22로 두었다. 목록 정렬은 `slices.SortFunc`(id 오름차순)로 한다.
 - 임시 파일은 대상 파일과 같은 디렉터리에 만들어 `os.Rename`이 같은 파일시스템에서 일어나게 한다.
+- `go build ./...`가 모듈 루트에 `sstack-test` 바이너리를 만들어 실수로 커밋됐다. 추적을 풀고 `.gitignore`에 추가했으며, 빌드 명령은 `-o /dev/null`로 바꿨다.
